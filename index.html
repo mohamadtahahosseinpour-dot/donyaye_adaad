@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دنیای اعداد</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;background:#f8f5eb;color:#26364a;line-height:2}
+a{text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:255px;flex-shrink:0;background:#17365d;color:#fff;padding:25px 16px}
+.brand{padding:8px 12px 22px;border-bottom:1px solid #49617d;margin-bottom:18px}
+.brand h1{margin:0;font-size:25px;color:#fff}
+.brand p{margin:5px 0 0;color:#d7e3ef;font-size:13px}
+.menu-title{color:#b9cce0;font-size:12px;padding:8px 12px}
+.sidebar a{display:block;color:#edf3f8;padding:10px 12px;margin:4px 0;border-radius:5px;font-size:14px}
+.sidebar a:hover,.sidebar a.active{background:#2c527b;color:#fff}
+.main-area{flex:1;min-width:0}
+.topbar{background:#fffdf7;border-bottom:1px solid #e5dfd0;padding:17px 30px}
+.topbar strong{color:#17365d;font-size:18px}
+.topbar span{display:block;color:#687789;font-size:13px}
+main{max-width:1050px;margin:28px auto;padding:0 24px}
+.card{background:#fffefa;border:1px solid #e4dece;border-radius:7px;padding:22px;margin-bottom:18px;box-shadow:0 2px 7px rgba(35,50,70,.04)}
+h2{color:#17365d;margin:0 0 14px;font-size:21px}
+h3{color:#285b88;font-size:17px;margin-top:20px}
+p{margin:9px 0}
+.intro{border-right:4px solid #6b91b6}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.menu-item{display:block;color:#244f78;background:#f3f6f8;border:1px solid #dce4ea;border-radius:6px;padding:15px;transition:background .15s}
+.menu-item:hover{background:#eaf1f6}
+.menu-item b{color:#17365d}
+.menu-item small{display:block;color:#657589;margin-top:5px}
+form{margin-top:15px}
+label{display:inline-block;margin:5px 3px;color:#344b63}
+input{width:190px;max-width:100%;padding:10px;margin:5px 3px;border:1px solid #bdc9d4;border-radius:5px;background:#fff;font-family:Tahoma,Arial,sans-serif;font-size:14px}
+input:focus{outline:2px solid #b8cfe2;border-color:#527da4}
+button{border:0;border-radius:5px;padding:10px 19px;margin:5px 3px;background:#245b91;color:#fff;cursor:pointer;font-family:Tahoma,Arial,sans-serif;font-size:14px}
+button:hover{background:#17365d}
+.result{background:#edf4f8;border-right:4px solid #5482a8;border-radius:4px;padding:13px 15px;margin-top:17px;overflow-wrap:anywhere}
+.proof{background:#fbf7e9;border-right:4px solid #c2a45b;border-radius:4px;padding:13px 15px;margin-top:13px}
+.number-list{color:#17365d;font-weight:bold;overflow-wrap:anywhere}
+footer{text-align:center;color:#77818b;font-size:12px;padding:22px}
+@media(max-width:760px){
+ .layout{display:block}.sidebar{width:100%;padding:14px}.brand{padding:4px 8px 12px;margin-bottom:8px}
+ .brand h1{font-size:22px}.menu-title{display:none}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .sidebar a{margin:0;padding:8px;font-size:12px}.topbar{padding:13px 18px}
+ main{margin:18px auto;padding:0 12px}.card{padding:16px}.menu-grid{grid-template-columns:1fr}input{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><h1>دنیای اعداد</h1><p>آشنایی با زیبایی‌های ریاضی</p></div>
+ <div class="menu-title">فهرست بخش‌ها</div>
+ <nav id="nav"></nav>
+</aside>
+<div class="main-area">
+ <div class="topbar"><strong id="pageTitle">صفحه اصلی</strong><span>وب‌سایت آموزشی اعداد اول و ویژگی‌های آن‌ها</span></div>
+ <main id="content"></main>
+ <footer>پروژه آموزشی ریاضی | دنیای اعداد</footer>
+</div>
+</div>
+<script>
+const menu=[
+ ["/","صفحه اصلی"],["/learn","۱. آموزش اعداد اول و مرکب"],["/check","۲. تشخیص اول یا مرکب"],
+ ["/factor","۳. تجزیه به عوامل اول"],["/range","۴. جست‌وجوی اعداد اول"],
+ ["/gcd-lcm","۵. ب.م.م و ک.م.م"],["/facts","۶. دانستنی‌های ریاضی"]
+];
+const descriptions=[
+ ["۱. آموزش اعداد اول و مرکب","تعریف‌ها، ویژگی‌ها و استدلال‌های پایه","/learn"],
+ ["۲. تشخیص اول یا مرکب بودن","بررسی عدد و نمایش دلیل نتیجه","/check"],
+ ["۳. تجزیه به عوامل اول","نوشتن عدد به صورت حاصل‌ضرب عامل‌های اول","/factor"],
+ ["۴. جست‌وجوی اعداد اول","یافتن همه اعداد اول در بازه دلخواه","/range"],
+ ["۵. ب.م.م و ک.م.م","محاسبه و بررسی نسبت به هم اول بودن","/gcd-lcm"],
+ ["۶. دانستنی‌های ریاضی","قضیه‌ها، اثبات‌ها و نکته‌های جالب","/facts"]
+];
+const content=document.getElementById("content");
+const nav=document.getElementById("nav");
+const pageTitle=document.getElementById("pageTitle");
+function isPrime(n){
+ if(n<2)return false;
+ for(let d=2;d*d<=n;d++)if(n%d===0)return false;
+ return true;
+}
+function primeFactors(n){
+ const a=[];for(let d=2;d*d<=n;d++)while(n%d===0){a.push(d);n/=d;}
+ if(n>1)a.push(n);return a;
+}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;}
+function lcm(a,b){return a===0||b===0?0:Math.abs(a*b)/gcd(a,b);}
+function card(title,body,extra=""){return `<section class="card ${extra}"><h2>${title}</h2>${body}</section>`;}
+function proof(title,body){return `<div class="proof"><h3>${title}</h3>${body}</div>`;}
+function resultBox(body){return `<div class="result">${body}</div>`;}
+function formField(id,label,placeholder="",min=""){
+ return `<label for="${id}">${label}</label><input id="${id}" type="number" ${min?`min="${min}"`:""} required placeholder="${placeholder}">`;
+}
+function show(path){
+ try{history.replaceState(null,"","#"+path);}catch(error){/* اجرای فایل محلی نیز باید بدون History API ادامه پیدا کند. */}
+ nav.innerHTML=menu.map(([url,label])=>`<a href="#${url}" data-path="${url}" class="${url===path?"active":""}">${label}</a>`).join("");
+ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.path)}));
+ let title="صفحه اصلی",html="";
+ if(path==="/"){
+  html=card("به دنیای اعداد خوش آمدید",`<p>در این وب‌سایت با اعداد اول و مرکب آشنا می‌شویم و ویژگی‌های مهم آن‌ها را بررسی می‌کنیم.</p><p>می‌توانیم اول یا مرکب بودن یک عدد را تشخیص دهیم، آن را به عوامل اول تجزیه کنیم و اعداد اول یک بازه را بیابیم. در هر بخش، روش حل و دلیل ریاضی نیز توضیح داده می‌شود.</p>`,"intro");
+  html+=card("بخش‌های آموزشی و محاسباتی",`<div class="menu-grid">${descriptions.map(x=>`<a class="menu-item" href="#${x[2]}" data-go="${x[2]}"><b>${x[0]}</b><small>${x[1]}</small></a>`).join("")}</div>`);
+ }else if(path==="/learn"){
+  title="آموزش اعداد اول و مرکب";
+  html=card("۱. آشنایی با اعداد اول و مرکب",`
+   <h3>عدد اول چیست؟</h3><p>عدد طبیعی بزرگ‌تر از ۱ که دقیقاً دو مقسوم‌علیه طبیعیِ متمایز داشته باشد، عدد اول نامیده می‌شود. برای نمونه، ۲، ۳، ۵، ۷ و ۱۱ اول هستند.</p>
+   <h3>عدد مرکب چیست؟</h3><p>عدد طبیعی بزرگ‌تر از ۱ که بیش از دو مقسوم‌علیه طبیعی داشته باشد، عدد مرکب نامیده می‌شود. برای نمونه، ۴، ۶، ۸ و ۹ مرکب‌اند.</p>
+   ${proof("چرا عدد ۱ اول نیست؟","عدد ۱ فقط یک مقسوم‌علیه طبیعی دارد: خودِ ۱. اما عدد اول باید دقیقاً دو مقسوم‌علیه طبیعیِ متمایز داشته باشد. پس ۱ نه اول است و نه مرکب.")}
+   ${proof("چرا ۲ تنها عدد اول زوج است؟","عدد ۲ فقط بر ۱ و ۲ بخش‌پذیر است، پس اول است. هر عدد زوج بزرگ‌تر از ۲ علاوه بر ۱ و خودش، بر ۲ نیز بخش‌پذیر است؛ بنابراین بیش از دو مقسوم‌علیه دارد و مرکب است.")}
+   ${proof("چرا برای تشخیص اول بودن، بررسی تا جذر عدد کافی است؟","اگر n مرکب باشد، می‌توان نوشت n = a × b که هر دو عامل بزرگ‌تر از ۱ هستند. اگر هر دو عامل از جذر n بزرگ‌تر باشند، حاصل‌ضربشان از n بزرگ‌تر می‌شود که ممکن نیست. پس دست‌کم یکی از عامل‌ها کوچک‌تر یا مساوی جذر n است. بنابراین برای تشخیص مرکب بودن کافی است مقسوم‌علیه‌های تا جذر عدد را بررسی کنیم.")}
+  `);
+ }else if(path==="/check"){
+  title="تشخیص عدد";
+  html=card("۲. تشخیص اول یا مرکب بودن",`<p>یک عدد صحیح وارد کنید تا وضعیت آن بررسی شود.</p><form id="checkForm">${formField("number","عدد مورد نظر:","مثلاً ۹۷")}<button>بررسی عدد</button></form><div id="output"></div>`);
+ }else if(path==="/factor"){
+  title="تجزیه به عوامل اول";
+  html=card("۳. تجزیه به عوامل اول",`<p>یک عدد طبیعی بزرگ‌تر از ۱ وارد کنید.</p><form id="factorForm">${formField("number","عدد:","مثلاً ۳۶۰","2")}<button>تجزیه کن</button></form><div id="output"></div>`);
+ }else if(path==="/range"){
+  title="جست‌وجوی اعداد اول";
+  html=card("۴. جست‌وجوی اعداد اول در یک بازه",`<p>کران شروع و پایان بازه را وارد کنید. خود دو کران نیز بررسی می‌شوند.</p><form id="rangeForm">${formField("start","از عدد:")}${formField("end","تا عدد:")}<button>پیدا کن</button></form><div id="output"></div>`);
+ }else if(path==="/gcd-lcm"){
+  title="ب.م.م و ک.م.م";
+  html=card("۵. ب.م.م، ک.م.م و اعداد نسبت به هم اول",`<p>دو عدد صحیح ناصفر وارد کنید.</p><form id="gcdForm">${formField("first","عدد اول:")}${formField("second","عدد دوم:")}<button>محاسبه کن</button></form><div id="output"></div>`);
+ }else if(path==="/facts"){
+  title="دانستنی‌های ریاضی";
+  html=card("۶. دانستنی‌های جالب درباره اعداد اول",`
+   <h3>آیا تعداد اعداد اول بی‌نهایت است؟</h3><p>بله؛ اقلیدس با یک برهان معروف این موضوع را ثابت کرد.</p>
+   ${proof("اثبات اقلیدس به روش خلف",`فرض کنیم فقط تعداد محدودی عدد اول وجود داشته باشد و همه آن‌ها را با p1، p2، ...، pn نشان دهیم. عدد زیر را در نظر می‌گیریم:<p><b>N = (p1 × p2 × ... × pn) + 1</b></p>اگر N را بر هر یک از اعداد اول فهرست تقسیم کنیم، باقی‌مانده ۱ می‌شود؛ پس هیچ‌کدام از آن‌ها مقسوم‌علیه N نیستند. از طرف دیگر، هر عدد صحیح بزرگ‌تر از ۱ یا خودش اول است یا دست‌کم یک عامل اول دارد. بنابراین N یک عامل اول دارد که در فهرست ما نیست. این با فرض اینکه فهرست شامل همه اعداد اول بوده تناقض دارد. پس تعداد اعداد اول بی‌نهایت است.<p>توجه: لازم نیست خود N اول باشد؛ کافی است یک عامل اول داشته باشد که در فهرست اولیه وجود ندارد.</p>`)}
+   <h3>اعداد اول دوقلو چیستند؟</h3><p>دو عدد اول که اختلافشان ۲ باشد، اعداد اول دوقلو نامیده می‌شوند؛ مانند ۱۱ و ۱۳ یا ۱۷ و ۱۹.</p>
+   ${proof("یک مسئله حل‌نشده","هنوز اثبات نشده است که تعداد جفت‌های اعداد اول دوقلو بی‌نهایت باشد. این موضوع یکی از مسئله‌های حل‌نشده نظریه اعداد است.")}
+   <h3>چرا هر عدد طبیعی بزرگ‌تر از ۱ به عوامل اول تجزیه می‌شود؟</h3>${proof("تجزیه به عوامل اول","اگر عدد اول باشد، خودش یک تجزیه به عوامل اول است. اگر مرکب باشد، آن را به حاصل‌ضرب دو عدد کوچک‌تر از خودش و بزرگ‌تر از ۱ می‌نویسیم. این کار را برای عامل‌های مرکب ادامه می‌دهیم. چون عددها در هر مرحله کوچک‌تر می‌شوند، این فرایند سرانجام به عامل‌های اول می‌رسد.")}
+   <h3>آیا تجزیه به عوامل اول یکتا است؟</h3>${proof("قضیه اساسی حساب","بله. قضیه اساسی حساب می‌گوید هر عدد طبیعی بزرگ‌تر از ۱ را می‌توان به صورت حاصل‌ضرب اعداد اول نوشت و این تجزیه، به جز ترتیب عامل‌ها، یکتا است. این قضیه یکی از پایه‌های مهم نظریه اعداد است.")}
+   <h3>اعداد اول چه کاربردی دارند؟</h3><p>اعداد اول در نظریه اعداد و در برخی روش‌های رمزنگاری رایانه‌ای، از جمله روش RSA، کاربرد دارند.</p>
+  `);
+ }else{path="/";show(path);return;}
+ pageTitle.textContent=title;content.innerHTML=html;
+ const check=document.getElementById("checkForm");
+ if(check)check.addEventListener("submit",e=>{
+  e.preventDefault();const n=Number(document.getElementById("number").value);let out="";
+  if(!Number.isSafeInteger(n))out="لطفاً یک عدد صحیح معتبر وارد کنید.";
+  else if(n<2)out=`عدد ${n} نه اول است و نه مرکب؛ زیرا اعداد اول و مرکب در تعریف، عددهای طبیعی بزرگ‌تر از ۱ هستند.`;
+  else if(isPrime(n))out=`<b>عدد ${n} اول است.</b><div class="proof">هیچ عدد طبیعی از ۲ تا جذر ${n}، آن را تقسیم نمی‌کند. اگر ${n} مرکب بود، دست‌کم یک مقسوم‌علیه در همین محدوده می‌داشت. پس ${n} اول است و فقط بر ۱ و خودش بخش‌پذیر است.</div>`;
+  else{let d=2;while(n%d!==0)d++;out=`<b>عدد ${n} مرکب است.</b><div class="proof">چون ${n} بر ${d} بخش‌پذیر است: <b>${n} = ${d} × ${n/d}</b> و هر دو عامل بزرگ‌تر از ۱ هستند؛ پس مرکب است.</div>`;}
+  document.getElementById("output").innerHTML=resultBox(out);
+ });
+ const factor=document.getElementById("factorForm");
+ if(factor)factor.addEventListener("submit",e=>{
+  e.preventDefault();const n=Number(document.getElementById("number").value);
+  const out=!Number.isSafeInteger(n)||n<2?"لطفاً یک عدد صحیح بزرگ‌تر از ۱ وارد کنید.":`<b>تجزیه عدد ${n} به عوامل اول:</b><p class="number-list">${n} = ${primeFactors(n).join(" × ")}</p><div class="proof">هر عاملِ نوشته‌شده عددی اول است و حاصل‌ضرب همه عامل‌ها برابر ${n} می‌شود. بنابراین این عبارت یک تجزیه به عوامل اول است.</div>`;
+  document.getElementById("output").innerHTML=resultBox(out);
+ });
+ const range=document.getElementById("rangeForm");
+ if(range)range.addEventListener("submit",e=>{
+  e.preventDefault();const a=Number(document.getElementById("start").value),b=Number(document.getElementById("end").value);let out="";
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b))out="هر دو کران را به صورت عدد صحیح معتبر وارد کنید.";
+  else if(a>b)out="عدد شروع نباید از عدد پایان بزرگ‌تر باشد.";
+  else if(b-a>10000)out="برای سرعت مناسب، اختلاف دو کران نباید بیشتر از ۱۰۰۰۰ باشد.";
+  else{const ps=[];for(let n=Math.max(2,a);n<=b;n++)if(isPrime(n))ps.push(n);out=`<b>اعداد اول این بازه:</b><p class="number-list">${ps.length?ps.join("، "):"در این بازه عدد اولی وجود ندارد."}</p><b>تعداد اعداد اول: ${ps.length}</b><div class="proof">برای هر عدد بازه، مقسوم‌علیه‌های طبیعی از ۲ تا جذر آن بررسی شده‌اند. عددی در فهرست قرار می‌گیرد که هیچ‌یک از این مقسوم‌علیه‌ها آن را تقسیم نکنند.</div>`;}
+  document.getElementById("output").innerHTML=resultBox(out);
+ });
+ const gf=document.getElementById("gcdForm");
+ if(gf)gf.addEventListener("submit",e=>{
+  e.preventDefault();const a=Number(document.getElementById("first").value),b=Number(document.getElementById("second").value);let out="";
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b))out="لطفاً دو عدد صحیح معتبر وارد کنید.";
+  else if(a===0||b===0)out="لطفاً دو عدد ناصفر وارد کنید.";
+  else{const g=gcd(a,b),l=lcm(a,b);out=`<p>ب.م.م: <b>${g}</b></p><p>ک.م.م: <b>${l}</b></p><p><b>${g===1?"این دو عدد نسبت به هم اول هستند.":"این دو عدد نسبت به هم اول نیستند."}</b></p><div class="proof"><b>روش یافتن ب.م.م (الگوریتم اقلیدس):</b> در هر مرحله، عدد بزرگ‌تر را بر عدد کوچک‌تر تقسیم می‌کنیم و سپس عدد کوچک‌تر و باقی‌مانده را جایگزین می‌کنیم. آخرین باقی‌مانده ناصفر، ب.م.م است.<p><b>رابطه ب.م.م و ک.م.م:</b> برای دو عدد صحیح ناصفر، حاصل‌ضرب قدرمطلق آن‌ها برابر حاصل‌ضرب ب.م.م و ک.م.م است. بنابراین ک.م.م از تقسیم حاصل‌ضرب قدرمطلق دو عدد بر ب.م.م به دست می‌آید.</p></div>`;}
+  document.getElementById("output").innerHTML=resultBox(out);
+ });
+ content.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.go)}));
+}
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)||"/"));
+show(location.hash.slice(1)||"/");
+</script>
+</body>
+</html>
